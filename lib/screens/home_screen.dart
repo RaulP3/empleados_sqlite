@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../models/empleado_model.dart';
 import '../repository/empleado_repository.dart';
 import 'form_screen.dart';
+import 'xml_json_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -133,6 +134,14 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.refresh),
             tooltip: 'Recargar',
             onPressed: () => _cargarEmpleados(busqueda: _searchCtrl.text),
+          ),
+          IconButton(
+            icon: const Icon(Icons.insert_drive_file_outlined),
+            tooltip: 'XML y JSON',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const XmlJsonScreen()),
+            ),
           ),
         ],
       ),
